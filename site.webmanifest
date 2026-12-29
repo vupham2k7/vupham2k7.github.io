@@ -1,0 +1,15 @@
+{
+  "name": "Vu Pham (Ray) — Software Hub",
+  "short_name": "Vu Pham",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0C0C0E",
+  "theme_color": "#0C0C0E",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
