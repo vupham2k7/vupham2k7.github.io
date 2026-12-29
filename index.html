@@ -8,13 +8,13 @@
       name="description"
       content="Local-first desktop utilities and browser tools built by Vu Pham (Ray), Computer Science (AI) student and President of Delta AI."
     />
-    <meta name="theme-color" content="#0C0C0E" id="meta-theme-color" />
+    <meta name="theme-color" content="#0d0d0b" id="meta-theme-color" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="manifest" href="site.webmanifest" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
     <script>
@@ -33,7 +33,7 @@
         document.documentElement.setAttribute("data-theme", theme);
         document.documentElement.style.colorScheme = theme;
         var meta = document.getElementById("meta-theme-color");
-        if (meta) meta.setAttribute("content", theme === "light" ? "#F6F5F1" : "#0C0C0E");
+        if (meta) meta.setAttribute("content", theme === "light" ? "#f4f1ea" : "#0d0d0b");
       })();
     </script>
     <link rel="stylesheet" href="styles.css" />
@@ -45,15 +45,18 @@
       <div class="container header-inner">
         <a href="#top" class="brand">
           <span class="brand-mark" aria-hidden="true"></span>
-          <span>Vu Pham</span>
+          <span class="brand-name">Vu Pham</span>
+          <span class="brand-coord tabular" id="active-coord" aria-hidden="true">00</span>
         </a>
+
         <nav class="site-nav" aria-label="Primary">
-          <a href="#software" class="nav-link">Software</a>
-          <a href="#mini-apps" class="nav-link">Mini-apps</a>
-          <a href="#approach" class="nav-link">Approach</a>
-          <a href="#background" class="nav-link">Background</a>
+          <a href="#software" class="nav-link" data-nav-sec="software">Software</a>
+          <a href="#mini-apps" class="nav-link" data-nav-sec="mini-apps">Mini-apps</a>
+          <a href="#approach" class="nav-link" data-nav-sec="approach">Approach</a>
+          <a href="#background" class="nav-link" data-nav-sec="background">Background</a>
           <a href="https://github.com/vupham2k7" class="nav-link" target="_blank" rel="noreferrer">GitHub</a>
         </nav>
+
         <div class="header-actions">
           <button
             type="button"
@@ -62,42 +65,70 @@
             aria-label="Switch color theme"
             aria-pressed="false"
           >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" id="theme-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="12" cy="12" r="4"></circle>
               <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
             </svg>
             <span id="theme-label">Light</span>
           </button>
+          <button
+            type="button"
+            id="menu-toggle"
+            class="btn btn-secondary btn-compact menu-btn"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-nav"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <line x1="4" y1="17" x2="20" y2="17"></line>
+            </svg>
+          </button>
         </div>
       </div>
+
+      <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" hidden>
+        <div class="container mobile-nav-inner">
+          <a href="#software" class="mobile-link"><span>01</span> Software</a>
+          <a href="#mini-apps" class="mobile-link"><span>02</span> Mini-apps</a>
+          <a href="#approach" class="mobile-link"><span>03</span> Approach</a>
+          <a href="#background" class="mobile-link"><span>04</span> Background</a>
+          <a href="https://github.com/vupham2k7" class="mobile-link" target="_blank" rel="noreferrer"><span>↗</span> GitHub</a>
+        </div>
+      </nav>
     </header>
 
     <main id="main" class="container-lines">
-      <section id="top" class="hero corner-squares">
+      <section id="top" class="hero corner-squares" data-coord="00">
         <span class="corner bottom-left" aria-hidden="true"></span>
         <span class="corner bottom-right" aria-hidden="true"></span>
         <div class="container hero-grid">
           <div class="hero-copy">
+            <div class="hero-eyebrow">
+              <span class="mono-label">Portfolio · Windows &amp; Local-First Systems</span>
+              <span class="mono-sep" aria-hidden="true">/</span>
+              <span class="mono-label tabular">2026</span>
+            </div>
             <h1 class="hero-title" data-word-reveal>Local-first desktop utilities for Windows</h1>
             <p class="hero-lead">
-              I am Vu Pham (Ray), a 19-year-old Computer Science (AI) student and President of Delta AI. I work as an AI-orchestrated builder and system coordinator, shipping fast Rust and WebView tools with low overhead.
+              I am Vu Pham (Ray), a Computer Science (AI) student and President of Delta AI. I work as an AI-orchestrated builder and system coordinator, shipping fast Rust and WebView tools with low memory overhead.
             </p>
             <div class="hero-actions">
               <a href="#software" class="btn btn-primary">
                 <span>Browse software</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M5 12h14"></path>
                   <path d="M12 5l7 7-7 7"></path>
                 </svg>
               </a>
-              <a href="https://github.com/vupham2k7" class="btn btn-secondary" target="_blank" rel="noreferrer">GitHub</a>
+              <a href="https://github.com/vupham2k7" class="btn btn-secondary" target="_blank" rel="noreferrer">GitHub @vupham2k7</a>
             </div>
           </div>
 
           <aside class="ledger" aria-label="System index summary">
             <div class="ledger-head">
-              <span class="ledger-title">System index</span>
-              <span class="ledger-tag">v2026.12</span>
+              <span class="ledger-title">System ledger</span>
+              <span class="ledger-tag tabular">v2026.12</span>
             </div>
             <dl class="ledger-rows">
               <div class="ledger-row">
@@ -109,37 +140,45 @@
                 <dd>Native Win32 &amp; local-first tools</dd>
               </div>
               <div class="ledger-row">
-                <dt>Flagships</dt>
-                <dd class="tabular">04 shipped projects</dd>
+                <dt>Catalog</dt>
+                <dd class="tabular">04 flagship · 08 lab apps</dd>
               </div>
               <div class="ledger-row">
                 <dt>Runtime</dt>
                 <dd>Rust · Win32 · Tauri v2 · WASM</dd>
               </div>
               <div class="ledger-row">
-                <dt>Leadership</dt>
+                <dt>Club</dt>
                 <dd>President, Delta AI</dd>
               </div>
             </dl>
+            <div class="ledger-foot">
+              <a href="#software" class="ledger-jump">
+                <span>Jump to shipped builds</span>
+                <span class="kbd-hint"><kbd>↓</kbd></span>
+              </a>
+            </div>
           </aside>
         </div>
       </section>
 
-      <section id="software" class="section corner-squares" aria-labelledby="software-heading">
+      <section id="software" class="section corner-squares" aria-labelledby="software-heading" data-coord="01">
         <span class="corner bottom-left" aria-hidden="true"></span>
         <span class="corner bottom-right" aria-hidden="true"></span>
         <div class="container">
-          <div class="section-head">
-            <span class="chapter-index">01 / Selected software</span>
-            <h2 id="software-heading" class="section-title">Flagship builds</h2>
-            <p class="section-note">Only production-ready tools make this catalog. Unfinished experiments stay off the page.</p>
+          <div class="section-head section-head-split">
+            <div>
+              <span class="chapter-index tabular">01 / Selected software</span>
+              <h2 id="software-heading" class="section-title">Flagship builds</h2>
+            </div>
+            <p class="section-note">Only production-ready tools make this catalog. Unfinished experiments stay off the page; invite-only releases remain gated.</p>
           </div>
 
           <div class="chapters">
             <article class="chapter-card" data-project="rightsidebar">
               <div class="chapter-meta">
                 <div class="chapter-top">
-                  <span class="chapter-num">01</span>
+                  <span class="chapter-num tabular">01</span>
                   <span class="status-tag">Open source · MIT</span>
                 </div>
                 <h3 class="chapter-title">RightSidebar</h3>
@@ -157,7 +196,7 @@
                   </div>
                   <div>
                     <dt>Core safety</dt>
-                    <dd class="tabular">0 unsafe blocks</dd>
+                    <dd class="tabular">0 unsafe</dd>
                   </div>
                 </dl>
                 <div class="chapter-links">
@@ -182,7 +221,7 @@
             <article class="chapter-card chapter-card-flip" data-project="pulsedock">
               <div class="chapter-meta">
                 <div class="chapter-top">
-                  <span class="chapter-num">02</span>
+                  <span class="chapter-num tabular">02</span>
                   <span class="status-tag">Open source · MIT</span>
                 </div>
                 <h3 class="chapter-title">PulseDock</h3>
@@ -192,11 +231,11 @@
                 <dl class="spec-list">
                   <div>
                     <dt>Storage</dt>
-                    <dd>SQLite local-only</dd>
+                    <dd>SQLite local</dd>
                   </div>
                   <div>
                     <dt>Engine</dt>
-                    <dd>Win32 focus guard</dd>
+                    <dd>Win32 guard</dd>
                   </div>
                   <div>
                     <dt>Version</dt>
@@ -225,7 +264,7 @@
             <article class="chapter-card" data-project="studystudio">
               <div class="chapter-meta">
                 <div class="chapter-top">
-                  <span class="chapter-num">03</span>
+                  <span class="chapter-num tabular">03</span>
                   <span class="status-tag status-accent">Invite-only beta</span>
                 </div>
                 <h3 class="chapter-title">Ray Study Studio</h3>
@@ -239,7 +278,7 @@
                   </div>
                   <div>
                     <dt>Platform</dt>
-                    <dd>Windows 10 / 11</dd>
+                    <dd>Windows 10/11</dd>
                   </div>
                   <div>
                     <dt>Version</dt>
@@ -268,7 +307,7 @@
             <article class="chapter-card chapter-card-flip" data-project="quicklookup">
               <div class="chapter-meta">
                 <div class="chapter-top">
-                  <span class="chapter-num">04</span>
+                  <span class="chapter-num tabular">04</span>
                   <span class="status-tag">Private repo</span>
                 </div>
                 <h3 class="chapter-title">Quick Lookup &amp; Tab Workspace</h3>
@@ -310,54 +349,56 @@
         </div>
       </section>
 
-      <section id="mini-apps" class="section corner-squares" aria-labelledby="mini-apps-heading">
+      <section id="mini-apps" class="section corner-squares" aria-labelledby="mini-apps-heading" data-coord="02">
         <span class="corner bottom-left" aria-hidden="true"></span>
         <span class="corner bottom-right" aria-hidden="true"></span>
         <div class="container">
-          <div class="section-head">
-            <span class="chapter-index">02 / Coursework tools</span>
-            <h2 id="mini-apps-heading" class="section-title">Eight offline mini-apps</h2>
+          <div class="section-head section-head-split">
+            <div>
+              <span class="chapter-index tabular">02 / Coursework tools</span>
+              <h2 id="mini-apps-heading" class="section-title">Eight offline mini-apps</h2>
+            </div>
             <p class="section-note">Standalone HTML, CSS, and JS lab utilities embedded inside Ray Study Studio for computer science coursework.</p>
           </div>
 
           <div class="index-grid">
             <div class="index-item">
-              <span class="index-num">01</span>
+              <span class="index-num tabular">01</span>
               <h3 class="index-title">ARMlite Debugger</h3>
               <p class="index-desc">Assembly stepping and pixel screen simulator</p>
             </div>
             <div class="index-item">
-              <span class="index-num">02</span>
+              <span class="index-num tabular">02</span>
               <h3 class="index-title">C# Memory Tracer</h3>
               <p class="index-desc">Stack and heap reference walkthroughs</p>
             </div>
             <div class="index-item">
-              <span class="index-num">03</span>
+              <span class="index-num tabular">03</span>
               <h3 class="index-title">SQLite and B+ Tree Lab</h3>
               <p class="index-desc">Query inspection and index tree visualization</p>
             </div>
             <div class="index-item">
-              <span class="index-num">04</span>
+              <span class="index-num tabular">04</span>
               <h3 class="index-title">Logic and K-Map Lab</h3>
               <p class="index-desc">Boolean expression simplification and truth tables</p>
             </div>
             <div class="index-item">
-              <span class="index-num">05</span>
+              <span class="index-num tabular">05</span>
               <h3 class="index-title">Normalization Checker</h3>
               <p class="index-desc">Functional dependency closure and 1NF to BCNF checks</p>
             </div>
             <div class="index-item">
-              <span class="index-num">06</span>
+              <span class="index-num tabular">06</span>
               <h3 class="index-title">OOP and UML Mapper</h3>
               <p class="index-desc">Class relationship and inheritance diagram helper</p>
             </div>
             <div class="index-item">
-              <span class="index-num">07</span>
+              <span class="index-num tabular">07</span>
               <h3 class="index-title">HD 80-85 Radar</h3>
               <p class="index-desc">Weighted assessment score calculator</p>
             </div>
             <div class="index-item">
-              <span class="index-num">08</span>
+              <span class="index-num tabular">08</span>
               <h3 class="index-title">Submission Armor</h3>
               <p class="index-desc">Pre-submission checklist and verification tool</p>
             </div>
@@ -365,12 +406,12 @@
         </div>
       </section>
 
-      <section id="approach" class="section corner-squares" aria-labelledby="approach-heading">
+      <section id="approach" class="section corner-squares" aria-labelledby="approach-heading" data-coord="03">
         <span class="corner bottom-left" aria-hidden="true"></span>
         <span class="corner bottom-right" aria-hidden="true"></span>
         <div class="container split-grid">
           <div class="split-col">
-            <span class="chapter-index">03 / How I build</span>
+            <span class="chapter-index tabular">03 / How I build</span>
             <h2 id="approach-heading" class="section-title">System design over boilerplate</h2>
             <p class="body-text">
               I work as an AI-orchestrated builder and system coordinator rather than a traditional hand-coder. I write basic Python for scripting and coordinate AI agents and tooling to architect, ship, and iterate on real desktop and utility software.
@@ -403,18 +444,18 @@
         </div>
       </section>
 
-      <section id="background" class="section corner-squares" aria-labelledby="background-heading">
+      <section id="background" class="section corner-squares" aria-labelledby="background-heading" data-coord="04">
         <span class="corner bottom-left" aria-hidden="true"></span>
         <span class="corner bottom-right" aria-hidden="true"></span>
         <div class="container">
           <div class="section-head">
-            <span class="chapter-index">04 / Background</span>
+            <span class="chapter-index tabular">04 / Background</span>
             <h2 id="background-heading" class="section-title">Education &amp; credentials</h2>
           </div>
           <table class="data-table data-table-wide">
             <tbody>
               <tr>
-                <th scope="row">2026 — 2029</th>
+                <th scope="row" class="tabular">2026 — 2029</th>
                 <td>Bachelor of Computer Science (Artificial Intelligence), Class of 2029</td>
               </tr>
               <tr>
@@ -422,7 +463,7 @@
                 <td>President, Delta AI (student AI club)</td>
               </tr>
               <tr>
-                <th scope="row">Oct 2026</th>
+                <th scope="row" class="tabular">Oct 2026</th>
                 <td>NVIDIA Deep Learning Institute (DLI), Predictive Maintenance workshop</td>
               </tr>
               <tr>
@@ -434,7 +475,7 @@
         </div>
       </section>
 
-      <section id="contact" class="contact-finale">
+      <section id="contact" class="contact-finale" data-coord="05">
         <div class="container contact-inner">
           <div>
             <span class="contact-label">Contact</span>
@@ -443,9 +484,10 @@
           </div>
           <div class="contact-actions">
             <a href="https://github.com/vupham2k7" class="btn btn-finale-primary" target="_blank" rel="noreferrer">GitHub @vupham2k7</a>
-            <button type="button" id="copy-email-btn" class="btn btn-finale-secondary">Copy email</button>
+            <button type="button" id="copy-email-btn" class="btn btn-finale-secondary btn-fixed-copy">Copy email</button>
           </div>
         </div>
+        <span id="copy-live" class="sr-only" aria-live="polite"></span>
       </section>
     </main>
 
