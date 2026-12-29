@@ -1,107 +1,119 @@
 (function () {
   var root = document.documentElement;
   var themeToggle = document.getElementById("theme-toggle");
-  var metaTheme = document.getElementById("meta-theme-color");
-  var tabs = Array.prototype.slice.call(document.querySelectorAll(".project-tab"));
-  var previewPanel = document.getElementById("panel-preview");
-  var previewImage = document.getElementById("preview-image");
-  var previewSummary = document.getElementById("preview-summary");
-  var previewMetrics = document.getElementById("preview-metrics");
-  var previewPage = document.getElementById("preview-page");
-  var previewRepo = document.getElementById("preview-repo");
-  var activeTab = tabs[0] || null;
-  var swapTimer = null;
+  var themeLabel = document.getElementById("theme-label");
+  var themeMeta = document.getElementById("meta-theme-color");
+  var themeShots = Array.prototype.slice.call(document.querySelectorAll(".theme-shot"));
+  var copyEmailBtn = document.getElementById("copy-email-btn");
 
-  function currentTheme() {
-    return root.getAttribute("data-theme") === "light" ? "light" : "dark";
+  function syncShots(theme) {
+    themeShots.forEach(function (img) {
+      var next = img.getAttribute(theme === "light" ? "data-light" : "data-dark");
+      if (next && img.getAttribute("src") !== next) {
+        img.setAttribute("src", next);
+      }
+    });
   }
 
   function applyTheme(theme) {
+    var isLight = theme === "light";
     root.setAttribute("data-theme", theme);
     root.style.colorScheme = theme;
+    if (themeMeta) {
+      themeMeta.setAttribute("content", isLight ? "#F6F5F1" : "#0C0C0E");
+    }
+    if (themeToggle) {
+      themeToggle.setAttribute("aria-pressed", String(isLight));
+    }
+    if (themeLabel) {
+      themeLabel.textContent = isLight ? "Dark" : "Light";
+    }
+    syncShots(theme);
     try {
       localStorage.setItem("ray_portfolio_theme", theme);
     } catch (e) {}
-    if (metaTheme) {
-      metaTheme.setAttribute("content", theme === "light" ? "#fafafa" : "#141415");
-    }
-    if (themeToggle) {
-      themeToggle.textContent = theme === "light" ? "Dark" : "Light";
-      themeToggle.setAttribute("aria-pressed", theme === "light" ? "true" : "false");
-    }
-    if (activeTab && previewImage) {
-      var nextSrc = activeTab.getAttribute(theme === "light" ? "data-light" : "data-dark");
-      if (nextSrc) previewImage.setAttribute("src", nextSrc);
-    }
   }
 
-  function selectTab(tab, moveFocus) {
-    if (!tab || !previewImage) return;
-    activeTab = tab;
-
-    tabs.forEach(function (item) {
-      var selected = item === tab;
-      item.setAttribute("aria-selected", selected ? "true" : "false");
-      item.setAttribute("tabindex", selected ? "0" : "-1");
-    });
-
-    if (moveFocus) tab.focus();
-    if (previewPanel) previewPanel.setAttribute("aria-labelledby", tab.id);
-
-    var theme = currentTheme();
-    var nextSrc = tab.getAttribute(theme === "light" ? "data-light" : "data-dark");
-    var nextAlt = tab.getAttribute("data-alt");
-    var nextWidth = tab.getAttribute("data-width");
-    var nextHeight = tab.getAttribute("data-height");
-
-    if (previewSummary) previewSummary.textContent = tab.getAttribute("data-summary") || "";
-    if (previewMetrics) previewMetrics.textContent = tab.getAttribute("data-metrics") || "";
-    if (previewPage) previewPage.setAttribute("href", tab.getAttribute("data-page") || "#");
-    if (previewRepo) previewRepo.setAttribute("href", tab.getAttribute("data-repo") || "#");
-
-    if (nextSrc && previewImage.getAttribute("src") !== nextSrc) {
-      if (swapTimer) window.clearTimeout(swapTimer);
-      previewImage.classList.add("is-swapping");
-      swapTimer = window.setTimeout(function () {
-        previewImage.setAttribute("src", nextSrc);
-        if (nextAlt) previewImage.setAttribute("alt", nextAlt);
-        if (nextWidth) previewImage.setAttribute("width", nextWidth);
-        if (nextHeight) previewImage.setAttribute("height", nextHeight);
-        previewImage.classList.remove("is-swapping");
-      }, 90);
-    }
-  }
-
-  applyTheme(currentTheme());
+  applyTheme(root.getAttribute("data-theme") === "light" ? "light" : "dark");
 
   if (themeToggle) {
     themeToggle.addEventListener("click", function () {
-      applyTheme(currentTheme() === "light" ? "dark" : "light");
+      var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+      applyTheme(next);
     });
   }
 
-  tabs.forEach(function (tab, index) {
-    tab.setAttribute("tabindex", index === 0 ? "0" : "-1");
+  if (copyEmailBtn) {
+    var defaultText = copyEmailBtn.textContent;
+    copyEmailBtn.addEventListener("click", function () {
+      var email = "vuphamanh2k7@gmail.com";
+      if (!navigator.clipboard || !navigator.clipboard.writeText) {
+        copyEmailBtn.textContent = email;
+        return;
+      }
+      navigator.clipboard.writeText(email).then(
+        function () {
+          copyEmailBtn.textContent = "Copied email";
+          setTimeout(function () {
+            copyEmailBtn.textContent = defaultText;
+          }, 1800);
+        },
+        function () {
+          copyEmailBtn.textContent = email;
+        }
+      );
+    });
+  }
 
-    tab.addEventListener("click", function () {
-      selectTab(tab, false);
+  function splitWordReveal(el) {
+    if (el.dataset.wordRevealReady === "true") return;
+    var text = el.textContent || "";
+    var parts = text.split(/(\s+)/);
+    var wordIndex = 0;
+
+    el.textContent = "";
+    el.setAttribute("aria-label", text.trim());
+
+    parts.forEach(function (part) {
+      if (!part.trim()) {
+        el.appendChild(document.createTextNode(part));
+        return;
+      }
+      var word = document.createElement("span");
+      word.className = "word-reveal__word";
+      word.setAttribute("aria-hidden", "true");
+      word.style.setProperty("--word-index", wordIndex);
+      word.textContent = part;
+      el.appendChild(word);
+      wordIndex += 1;
     });
 
-    tab.addEventListener("keydown", function (event) {
-      var nextIndex = -1;
-      if (event.key === "ArrowDown" || event.key === "ArrowRight") {
-        nextIndex = (index + 1) % tabs.length;
-      } else if (event.key === "ArrowUp" || event.key === "ArrowLeft") {
-        nextIndex = (index - 1 + tabs.length) % tabs.length;
-      } else if (event.key === "Home") {
-        nextIndex = 0;
-      } else if (event.key === "End") {
-        nextIndex = tabs.length - 1;
-      }
-      if (nextIndex >= 0) {
-        event.preventDefault();
-        selectTab(tabs[nextIndex], true);
-      }
+    el.dataset.wordRevealReady = "true";
+    el.classList.add("is-ready");
+  }
+
+  var revealEls = Array.prototype.slice.call(document.querySelectorAll("[data-word-reveal]"));
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (reduceMotion || !("IntersectionObserver" in window)) {
+    revealEls.forEach(function (el) {
+      el.classList.add("is-ready", "is-visible");
     });
-  });
+  } else {
+    var io = new IntersectionObserver(
+      function (entries, observer) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.15 }
+    );
+
+    revealEls.forEach(function (el) {
+      splitWordReveal(el);
+      io.observe(el);
+    });
+  }
 })();

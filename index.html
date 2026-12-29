@@ -3,21 +3,22 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Vu Pham (Ray)</title>
+    <title>Vu Pham (Ray) — Local-first Windows Software</title>
     <meta
       name="description"
-      content="Practical desktop utilities and local-first tools built by Vu Pham (Ray), CS (AI) student and President of Delta AI."
+      content="Local-first desktop utilities and browser tools built by Vu Pham (Ray), Computer Science (AI) student and President of Delta AI."
     />
-    <meta name="theme-color" content="#141415" id="meta-theme-color" />
+    <meta name="theme-color" content="#0C0C0E" id="meta-theme-color" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
     <script>
       (function () {
+        document.documentElement.classList.add("js");
         var saved = null;
         try {
           saved = localStorage.getItem("ray_portfolio_theme");
@@ -31,7 +32,7 @@
         document.documentElement.setAttribute("data-theme", theme);
         document.documentElement.style.colorScheme = theme;
         var meta = document.getElementById("meta-theme-color");
-        if (meta) meta.setAttribute("content", theme === "light" ? "#fafafa" : "#141415");
+        if (meta) meta.setAttribute("content", theme === "light" ? "#F6F5F1" : "#0C0C0E");
       })();
     </script>
     <link rel="stylesheet" href="styles.css" />
@@ -41,216 +42,335 @@
 
     <header class="site-header">
       <div class="container header-inner">
-        <a href="#top" class="brand">Vu Pham</a>
+        <a href="#top" class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>Vu Pham</span>
+        </a>
         <nav class="site-nav" aria-label="Primary">
           <a href="#software" class="nav-link">Software</a>
+          <a href="#mini-apps" class="nav-link">Mini-apps</a>
           <a href="#approach" class="nav-link">Approach</a>
           <a href="#background" class="nav-link">Background</a>
-          <a href="https://github.com/vupham2k7" class="nav-link">GitHub</a>
+          <a href="https://github.com/vupham2k7" class="nav-link" target="_blank" rel="noreferrer">GitHub</a>
         </nav>
-        <button
-          type="button"
-          id="theme-toggle"
-          class="button button-secondary button-compact"
-          aria-label="Switch color theme"
-          aria-pressed="false"
-        >
-          Light
-        </button>
+        <div class="header-actions">
+          <button
+            type="button"
+            id="theme-toggle"
+            class="btn btn-secondary btn-compact"
+            aria-label="Switch color theme"
+            aria-pressed="false"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" id="theme-icon">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <span id="theme-label">Light</span>
+          </button>
+        </div>
       </div>
     </header>
 
-    <main id="main">
-      <section id="top" class="hero">
-        <div class="container hero-inner">
-          <h1 class="hero-title">Local-first desktop utilities for Windows</h1>
-          <p class="hero-lead">
-            I am Vu Pham (Ray), a 19-year-old Computer Science (AI) student and President of Delta AI. I work as an AI-orchestrated builder and system coordinator, shipping fast Rust and WebView tools with low overhead.
-          </p>
-          <div class="hero-actions">
-            <a href="https://github.com/vupham2k7" class="button button-primary">GitHub</a>
-            <a href="#software" class="button button-secondary">Browse software</a>
+    <main id="main" class="container-lines">
+      <section id="top" class="hero corner-squares">
+        <span class="corner bottom-left" aria-hidden="true"></span>
+        <span class="corner bottom-right" aria-hidden="true"></span>
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <h1 class="hero-title" data-word-reveal>Local-first desktop utilities for Windows</h1>
+            <p class="hero-lead">
+              I am Vu Pham (Ray), a 19-year-old Computer Science (AI) student and President of Delta AI. I work as an AI-orchestrated builder and system coordinator, shipping fast Rust and WebView tools with low overhead.
+            </p>
+            <div class="hero-actions">
+              <a href="#software" class="btn btn-primary">
+                <span>Browse software</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"></path>
+                  <path d="M12 5l7 7-7 7"></path>
+                </svg>
+              </a>
+              <a href="https://github.com/vupham2k7" class="btn btn-secondary" target="_blank" rel="noreferrer">GitHub</a>
+            </div>
           </div>
+
+          <aside class="ledger" aria-label="System index summary">
+            <div class="ledger-head">
+              <span class="ledger-title">System index</span>
+              <span class="ledger-tag">v2026.12</span>
+            </div>
+            <dl class="ledger-rows">
+              <div class="ledger-row">
+                <dt>Role</dt>
+                <dd>Builder &amp; system coordinator</dd>
+              </div>
+              <div class="ledger-row">
+                <dt>Focus</dt>
+                <dd>Native Win32 &amp; local-first tools</dd>
+              </div>
+              <div class="ledger-row">
+                <dt>Flagships</dt>
+                <dd class="tabular">04 shipped projects</dd>
+              </div>
+              <div class="ledger-row">
+                <dt>Runtime</dt>
+                <dd>Rust · Win32 · Tauri v2 · WASM</dd>
+              </div>
+              <div class="ledger-row">
+                <dt>Leadership</dt>
+                <dd>President, Delta AI</dd>
+              </div>
+            </dl>
+          </aside>
         </div>
       </section>
 
-      <section id="software" class="section" aria-labelledby="software-heading">
+      <section id="software" class="section corner-squares" aria-labelledby="software-heading">
+        <span class="corner bottom-left" aria-hidden="true"></span>
+        <span class="corner bottom-right" aria-hidden="true"></span>
         <div class="container">
-          <h2 id="software-heading" class="section-title">Software</h2>
+          <div class="section-head">
+            <span class="chapter-index">01 / Selected software</span>
+            <h2 id="software-heading" class="section-title">Flagship builds</h2>
+            <p class="section-note">Only production-ready tools make this catalog. Unfinished experiments stay off the page.</p>
+          </div>
 
-          <div class="showcase">
-            <div class="project-list" role="tablist" aria-label="Desktop and browser software">
-              <button
-                type="button"
-                role="tab"
-                id="tab-rightsidebar"
-                aria-selected="true"
-                aria-controls="panel-preview"
-                class="project-tab"
-                data-id="rightsidebar"
-                data-name="RightSidebar"
-                data-summary="Native Win32 Rust AppBar sidebar for Windows 11 with WebView2 keep-alive pooling, built-in ad blocking, and a local DPAPI password vault."
-                data-metrics="480 KB executable, 23.3 MB launch RAM, 0 unsafe blocks in core"
-                data-dark="assets/rightsidebar-dark.png"
-                data-light="assets/rightsidebar-light.png"
-                data-width="488"
-                data-height="900"
-                data-alt="RightSidebar docked on the right edge of Windows 11"
-                data-page="https://vupham2k7.github.io/RightSidebar/"
-                data-repo="https://github.com/vupham2k7/RightSidebar"
-              >
-                <span class="project-tab-name">RightSidebar</span>
-                <span class="project-tab-meta">Rust, Win32, 480 KB</span>
-              </button>
-
-              <button
-                type="button"
-                role="tab"
-                id="tab-pulsedock"
-                aria-selected="false"
-                aria-controls="panel-preview"
-                class="project-tab"
-                data-id="pulsedock"
-                data-name="PulseDock"
-                data-summary="Local-first Windows focus guard, SQLite activity telemetry, dev port manager, and multi-window workspace launcher built with Rust and Tauri v2."
-                data-metrics="SQLite local-only, Win32 focus guard, v0.1.0 MIT"
-                data-dark="assets/pulsedock-dark.png"
-                data-light="assets/pulsedock-light.png"
-                data-width="1920"
-                data-height="1280"
-                data-alt="PulseDock Focus view showing focus guard and workspace profiles"
-                data-page="https://vupham2k7.github.io/pulse-dock/"
-                data-repo="https://github.com/vupham2k7/pulse-dock"
-              >
-                <span class="project-tab-name">PulseDock</span>
-                <span class="project-tab-meta">Rust, Tauri v2, v0.1.0</span>
-              </button>
-
-              <button
-                type="button"
-                role="tab"
-                id="tab-studystudio"
-                aria-selected="false"
-                aria-controls="panel-preview"
-                class="project-tab"
-                data-id="studystudio"
-                data-name="Ray Study Studio"
-                data-summary="Local-first study studio for Windows combining Markdown lessons, KaTeX math, spaced-repetition flashcards, and local Python or SQL execution."
-                data-metrics="5.5 MB installer, Windows 10/11, invite-only beta"
-                data-dark="assets/studystudio-dark.png"
-                data-light="assets/studystudio-light.png"
-                data-width="2880"
-                data-height="1800"
-                data-alt="Ray Study Studio home workspace with lessons and review counts"
-                data-page="https://vupham2k7.github.io/ray-study-studio-pages/"
-                data-repo="https://github.com/vupham2k7/ray-study-studio-pages"
-              >
-                <span class="project-tab-name">Ray Study Studio</span>
-                <span class="project-tab-meta">Rust, Tauri v2, beta</span>
-              </button>
-
-              <button
-                type="button"
-                role="tab"
-                id="tab-quicklookup"
-                aria-selected="false"
-                aria-controls="panel-preview"
-                class="project-tab"
-                data-id="quicklookup"
-                data-name="Quick Lookup and Tab Workspace"
-                data-summary="Monochrome Chrome and Edge Manifest V3 extension combining stealth selection lookup, a Rust WebAssembly fuzzy search core, and root-domain focus time."
-                data-metrics="Rust WASM core, Manifest V3, v2.0.0"
-                data-dark="assets/quicklookup-dark.png"
-                data-light="assets/quicklookup-light.png"
-                data-width="2880"
-                data-height="1800"
-                data-alt="Quick Lookup and Tab Workspace new tab screen"
-                data-page="https://github.com/vupham2k7/quick-lookup-workspace"
-                data-repo="https://github.com/vupham2k7/quick-lookup-workspace"
-              >
-                <span class="project-tab-name">Quick Lookup</span>
-                <span class="project-tab-meta">Rust WASM, MV3, v2.0.0</span>
-              </button>
-            </div>
-
-            <div class="preview-panel" id="panel-preview" role="tabpanel" aria-labelledby="tab-rightsidebar">
-              <div class="preview-stage">
+          <div class="chapters">
+            <article class="chapter-card" data-project="rightsidebar">
+              <div class="chapter-meta">
+                <div class="chapter-top">
+                  <span class="chapter-num">01</span>
+                  <span class="status-tag">Open source · MIT</span>
+                </div>
+                <h3 class="chapter-title">RightSidebar</h3>
+                <p class="chapter-summary">
+                  Native Win32 Rust AppBar sidebar for Windows 11 with WebView2 keep-alive pooling, built-in ad blocking, and a local DPAPI password vault.
+                </p>
+                <dl class="spec-list">
+                  <div>
+                    <dt>Binary</dt>
+                    <dd class="tabular">480 KB</dd>
+                  </div>
+                  <div>
+                    <dt>Launch RAM</dt>
+                    <dd class="tabular">23.3 MB</dd>
+                  </div>
+                  <div>
+                    <dt>Core safety</dt>
+                    <dd class="tabular">0 unsafe blocks</dd>
+                  </div>
+                </dl>
+                <div class="chapter-links">
+                  <a href="https://vupham2k7.github.io/RightSidebar/" class="btn btn-primary btn-compact" target="_blank" rel="noreferrer">Project page</a>
+                  <a href="https://github.com/vupham2k7/RightSidebar" class="btn btn-secondary btn-compact" target="_blank" rel="noreferrer">Repository</a>
+                </div>
+              </div>
+              <div class="chapter-media media-portrait">
                 <img
-                  id="preview-image"
-                  class="preview-image"
+                  class="theme-shot"
                   src="assets/rightsidebar-dark.png"
+                  data-dark="assets/rightsidebar-dark.png"
+                  data-light="assets/rightsidebar-light.png"
                   alt="RightSidebar docked on the right edge of Windows 11"
                   width="488"
                   height="900"
-                  decoding="async"
+                  loading="lazy"
                 />
               </div>
-              <div class="preview-details">
-                <div class="preview-text">
-                  <p id="preview-summary" class="preview-summary">
-                    Native Win32 Rust AppBar sidebar for Windows 11 with WebView2 keep-alive pooling, built-in ad blocking, and a local DPAPI password vault.
-                  </p>
-                  <p id="preview-metrics" class="preview-metrics">
-                    480 KB executable, 23.3 MB launch RAM, 0 unsafe blocks in core
-                  </p>
+            </article>
+
+            <article class="chapter-card chapter-card-flip" data-project="pulsedock">
+              <div class="chapter-meta">
+                <div class="chapter-top">
+                  <span class="chapter-num">02</span>
+                  <span class="status-tag">Open source · MIT</span>
                 </div>
-                <div class="preview-links">
-                  <a id="preview-page" href="https://vupham2k7.github.io/RightSidebar/" class="button button-primary button-compact">Project page</a>
-                  <a id="preview-repo" href="https://github.com/vupham2k7/RightSidebar" class="button button-secondary button-compact">Repository</a>
+                <h3 class="chapter-title">PulseDock</h3>
+                <p class="chapter-summary">
+                  Local-first Windows focus guard, SQLite activity telemetry, dev port manager, and multi-window workspace launcher built with Rust and Tauri v2.
+                </p>
+                <dl class="spec-list">
+                  <div>
+                    <dt>Storage</dt>
+                    <dd>SQLite local-only</dd>
+                  </div>
+                  <div>
+                    <dt>Engine</dt>
+                    <dd>Win32 focus guard</dd>
+                  </div>
+                  <div>
+                    <dt>Version</dt>
+                    <dd class="tabular">v0.1.0</dd>
+                  </div>
+                </dl>
+                <div class="chapter-links">
+                  <a href="https://vupham2k7.github.io/pulse-dock/" class="btn btn-primary btn-compact" target="_blank" rel="noreferrer">Project page</a>
+                  <a href="https://github.com/vupham2k7/pulse-dock" class="btn btn-secondary btn-compact" target="_blank" rel="noreferrer">Repository</a>
                 </div>
               </div>
-            </div>
-          </div>
+              <div class="chapter-media">
+                <img
+                  class="theme-shot"
+                  src="assets/pulsedock-dark.png"
+                  data-dark="assets/pulsedock-dark.png"
+                  data-light="assets/pulsedock-light.png"
+                  alt="PulseDock Focus view showing focus guard and workspace profiles"
+                  width="1920"
+                  height="1280"
+                  loading="lazy"
+                />
+              </div>
+            </article>
 
-          <div class="mini-apps">
-            <h3 class="subsection-title">Coursework mini-apps</h3>
-            <p class="subsection-note">
-              Eight offline HTML, CSS, and JS lab tools embedded inside Ray Study Studio for computer science coursework.
-            </p>
-            <table class="data-table">
-              <tbody>
-                <tr>
-                  <td>ARMlite Debugger</td>
-                  <td>Assembly stepping and pixel screen simulator</td>
-                </tr>
-                <tr>
-                  <td>C# Memory Tracer</td>
-                  <td>Stack and heap reference walkthroughs</td>
-                </tr>
-                <tr>
-                  <td>SQLite and B+ Tree Lab</td>
-                  <td>Query inspection and index tree visualization</td>
-                </tr>
-                <tr>
-                  <td>Logic and K-Map Lab</td>
-                  <td>Boolean expression simplification and truth tables</td>
-                </tr>
-                <tr>
-                  <td>Normalization Checker</td>
-                  <td>Functional dependency closure and 1NF to BCNF checks</td>
-                </tr>
-                <tr>
-                  <td>OOP and UML Mapper</td>
-                  <td>Class relationship and inheritance diagram helper</td>
-                </tr>
-                <tr>
-                  <td>HD 80-85 Radar</td>
-                  <td>Weighted assessment score calculator</td>
-                </tr>
-                <tr>
-                  <td>Submission Armor</td>
-                  <td>Pre-submission checklist and verification tool</td>
-                </tr>
-              </tbody>
-            </table>
+            <article class="chapter-card" data-project="studystudio">
+              <div class="chapter-meta">
+                <div class="chapter-top">
+                  <span class="chapter-num">03</span>
+                  <span class="status-tag status-accent">Invite-only beta</span>
+                </div>
+                <h3 class="chapter-title">Ray Study Studio</h3>
+                <p class="chapter-summary">
+                  Local-first study studio for Windows combining Markdown lessons, KaTeX math, spaced-repetition flashcards, and local Python or SQL execution.
+                </p>
+                <dl class="spec-list">
+                  <div>
+                    <dt>Installer</dt>
+                    <dd class="tabular">5.5 MB</dd>
+                  </div>
+                  <div>
+                    <dt>Platform</dt>
+                    <dd>Windows 10 / 11</dd>
+                  </div>
+                  <div>
+                    <dt>Version</dt>
+                    <dd class="tabular">v3.8.5</dd>
+                  </div>
+                </dl>
+                <div class="chapter-links">
+                  <a href="https://vupham2k7.github.io/ray-study-studio-pages/" class="btn btn-primary btn-compact" target="_blank" rel="noreferrer">Request invite</a>
+                  <a href="https://github.com/vupham2k7/ray-study-studio-pages" class="btn btn-secondary btn-compact" target="_blank" rel="noreferrer">Showcase repo</a>
+                </div>
+              </div>
+              <div class="chapter-media">
+                <img
+                  class="theme-shot"
+                  src="assets/studystudio-dark.png"
+                  data-dark="assets/studystudio-dark.png"
+                  data-light="assets/studystudio-light.png"
+                  alt="Ray Study Studio home workspace with lessons and review counts"
+                  width="2880"
+                  height="1800"
+                  loading="lazy"
+                />
+              </div>
+            </article>
+
+            <article class="chapter-card chapter-card-flip" data-project="quicklookup">
+              <div class="chapter-meta">
+                <div class="chapter-top">
+                  <span class="chapter-num">04</span>
+                  <span class="status-tag">Private repo</span>
+                </div>
+                <h3 class="chapter-title">Quick Lookup &amp; Tab Workspace</h3>
+                <p class="chapter-summary">
+                  Monochrome Chrome and Edge Manifest V3 extension combining stealth selection lookup, a Rust WebAssembly fuzzy search core, and root-domain focus time.
+                </p>
+                <dl class="spec-list">
+                  <div>
+                    <dt>Search core</dt>
+                    <dd>Rust WASM</dd>
+                  </div>
+                  <div>
+                    <dt>Target</dt>
+                    <dd>Manifest V3</dd>
+                  </div>
+                  <div>
+                    <dt>Version</dt>
+                    <dd class="tabular">v2.0.0</dd>
+                  </div>
+                </dl>
+                <div class="chapter-links">
+                  <span class="btn btn-disabled btn-compact" aria-disabled="true">Private repository</span>
+                </div>
+              </div>
+              <div class="chapter-media">
+                <img
+                  class="theme-shot"
+                  src="assets/quicklookup-dark.png"
+                  data-dark="assets/quicklookup-dark.png"
+                  data-light="assets/quicklookup-light.png"
+                  alt="Quick Lookup and Tab Workspace new tab screen"
+                  width="2880"
+                  height="1800"
+                  loading="lazy"
+                />
+              </div>
+            </article>
           </div>
         </div>
       </section>
 
-      <section id="approach" class="section" aria-labelledby="approach-heading">
+      <section id="mini-apps" class="section corner-squares" aria-labelledby="mini-apps-heading">
+        <span class="corner bottom-left" aria-hidden="true"></span>
+        <span class="corner bottom-right" aria-hidden="true"></span>
+        <div class="container">
+          <div class="section-head">
+            <span class="chapter-index">02 / Coursework tools</span>
+            <h2 id="mini-apps-heading" class="section-title">Eight offline mini-apps</h2>
+            <p class="section-note">Standalone HTML, CSS, and JS lab utilities embedded inside Ray Study Studio for computer science coursework.</p>
+          </div>
+
+          <div class="index-grid">
+            <div class="index-item">
+              <span class="index-num">01</span>
+              <h3 class="index-title">ARMlite Debugger</h3>
+              <p class="index-desc">Assembly stepping and pixel screen simulator</p>
+            </div>
+            <div class="index-item">
+              <span class="index-num">02</span>
+              <h3 class="index-title">C# Memory Tracer</h3>
+              <p class="index-desc">Stack and heap reference walkthroughs</p>
+            </div>
+            <div class="index-item">
+              <span class="index-num">03</span>
+              <h3 class="index-title">SQLite and B+ Tree Lab</h3>
+              <p class="index-desc">Query inspection and index tree visualization</p>
+            </div>
+            <div class="index-item">
+              <span class="index-num">04</span>
+              <h3 class="index-title">Logic and K-Map Lab</h3>
+              <p class="index-desc">Boolean expression simplification and truth tables</p>
+            </div>
+            <div class="index-item">
+              <span class="index-num">05</span>
+              <h3 class="index-title">Normalization Checker</h3>
+              <p class="index-desc">Functional dependency closure and 1NF to BCNF checks</p>
+            </div>
+            <div class="index-item">
+              <span class="index-num">06</span>
+              <h3 class="index-title">OOP and UML Mapper</h3>
+              <p class="index-desc">Class relationship and inheritance diagram helper</p>
+            </div>
+            <div class="index-item">
+              <span class="index-num">07</span>
+              <h3 class="index-title">HD 80-85 Radar</h3>
+              <p class="index-desc">Weighted assessment score calculator</p>
+            </div>
+            <div class="index-item">
+              <span class="index-num">08</span>
+              <h3 class="index-title">Submission Armor</h3>
+              <p class="index-desc">Pre-submission checklist and verification tool</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="approach" class="section corner-squares" aria-labelledby="approach-heading">
+        <span class="corner bottom-left" aria-hidden="true"></span>
+        <span class="corner bottom-right" aria-hidden="true"></span>
         <div class="container split-grid">
           <div class="split-col">
-            <h2 id="approach-heading" class="section-title">How I build</h2>
+            <span class="chapter-index">03 / How I build</span>
+            <h2 id="approach-heading" class="section-title">System design over boilerplate</h2>
             <p class="body-text">
               I work as an AI-orchestrated builder and system coordinator rather than a traditional hand-coder. I write basic Python for scripting and coordinate AI agents and tooling to architect, ship, and iterate on real desktop and utility software.
             </p>
@@ -260,19 +380,20 @@
           </div>
 
           <div class="split-col">
-            <h2 class="section-title">Tools and environment</h2>
+            <span class="chapter-index">Environment</span>
+            <h2 class="section-title">Tools and stack</h2>
             <table class="data-table">
               <tbody>
                 <tr>
-                  <td>Desktop and runtime</td>
-                  <td>Rust, WebView, Windows 11, WSL2 (Ubuntu)</td>
+                  <th scope="row">Desktop &amp; runtime</th>
+                  <td>Rust, WebView2, Windows 11, WSL2 (Ubuntu)</td>
                 </tr>
                 <tr>
-                  <td>Languages and docs</td>
+                  <th scope="row">Languages &amp; docs</th>
                   <td>Python (basic), LaTeX, Markdown</td>
                 </tr>
                 <tr>
-                  <td>Infra and hosting</td>
+                  <th scope="row">Infra &amp; hosting</th>
                   <td>Git, GitHub, VS Code, Supabase, Vercel, Zustand, GitHub Pages, Median.co</td>
                 </tr>
               </tbody>
@@ -281,41 +402,60 @@
         </div>
       </section>
 
-      <section id="background" class="section" aria-labelledby="background-heading">
+      <section id="background" class="section corner-squares" aria-labelledby="background-heading">
+        <span class="corner bottom-left" aria-hidden="true"></span>
+        <span class="corner bottom-right" aria-hidden="true"></span>
         <div class="container">
-          <h2 id="background-heading" class="section-title">Background</h2>
-          <table class="data-table">
+          <div class="section-head">
+            <span class="chapter-index">04 / Background</span>
+            <h2 id="background-heading" class="section-title">Education &amp; credentials</h2>
+          </div>
+          <table class="data-table data-table-wide">
             <tbody>
               <tr>
-                <td>Education</td>
-                <td>Bachelor of Computer Science (Artificial Intelligence), Class of 2029 (May 2026 to April 2029)</td>
+                <th scope="row">2026 — 2029</th>
+                <td>Bachelor of Computer Science (Artificial Intelligence), Class of 2029</td>
               </tr>
               <tr>
-                <td>Leadership</td>
+                <th scope="row">Leadership</th>
                 <td>President, Delta AI (student AI club)</td>
               </tr>
               <tr>
-                <td>Certification</td>
-                <td>NVIDIA Deep Learning Institute (DLI), Predictive Maintenance workshop (October 2026)</td>
+                <th scope="row">Oct 2026</th>
+                <td>NVIDIA Deep Learning Institute (DLI), Predictive Maintenance workshop</td>
               </tr>
               <tr>
-                <td>Languages</td>
+                <th scope="row">Languages</th>
                 <td>Vietnamese (native), English (B2), basic Japanese and Mandarin</td>
               </tr>
             </tbody>
           </table>
         </div>
       </section>
+
+      <section id="contact" class="contact-finale">
+        <div class="container contact-inner">
+          <div>
+            <span class="contact-label">Contact</span>
+            <h2 class="contact-title">Reach out about beta access or tooling</h2>
+            <p class="contact-sub">vuphamanh2k7@gmail.com</p>
+          </div>
+          <div class="contact-actions">
+            <a href="https://github.com/vupham2k7" class="btn btn-finale-primary" target="_blank" rel="noreferrer">GitHub @vupham2k7</a>
+            <button type="button" id="copy-email-btn" class="btn btn-finale-secondary">Copy email</button>
+          </div>
+        </div>
+      </section>
     </main>
 
     <footer class="site-footer">
       <div class="container footer-inner">
-        <span class="footer-note">Vu Pham (Ray)</span>
+        <span class="footer-note">Vu Pham (Ray) · Built in 2026</span>
         <div class="footer-links">
-          <a href="https://github.com/vupham2k7">GitHub</a>
-          <a href="https://github.com/vupham2k7/RightSidebar">RightSidebar</a>
-          <a href="https://github.com/vupham2k7/pulse-dock">PulseDock</a>
-          <a href="https://github.com/vupham2k7/ray-study-studio-pages">Ray Study Studio</a>
+          <a href="https://github.com/vupham2k7" target="_blank" rel="noreferrer">GitHub</a>
+          <a href="https://github.com/vupham2k7/RightSidebar" target="_blank" rel="noreferrer">RightSidebar</a>
+          <a href="https://github.com/vupham2k7/pulse-dock" target="_blank" rel="noreferrer">PulseDock</a>
+          <a href="https://github.com/vupham2k7/ray-study-studio-pages" target="_blank" rel="noreferrer">Ray Study Studio</a>
         </div>
       </div>
     </footer>
